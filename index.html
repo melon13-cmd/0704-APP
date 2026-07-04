@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设备诊断系统APP - 高保真原型</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-frame" id="app">
+<div class="status-bar"><span class="time">9:41</span><div class="icons"><span>5G</span><span>▮▮▮▮</span><span>🔋</span></div></div>
+<div class="nav-header" id="navHeader">
+  <span class="title" id="navTitle">登录</span>
+  <button class="back-btn" id="navBack" style="display:none" onclick="goBack()">‹</button>
+  <button class="action-btn" id="navAction" style="display:none">⋯</button>
+  <button class="action-btn" id="navMsg" style="display:none" onclick="showToast('消息中心')">🔔</button>
+  <button class="action-btn" id="navScan" style="display:none" onclick="showToast('扫码')">📷</button>
+</div>
+<div class="page-content" id="pageContent"></div>
+<div class="bottom-tab" id="bottomTab">
+  <button class="tab-item active" data-tab="home"><span class="tab-icon">🏠</span>首页</button>
+  <button class="tab-item" data-tab="alarm-list"><span class="tab-icon">🔔</span>报警</button>
+  <button class="tab-item center-tab" data-tab="equipment-list"><div class="tab-icon-wrapper"><span class="tab-icon">📡</span></div>设备</button>
+  <button class="tab-item" data-tab="smart-hardware"><span class="tab-icon">🔧</span>工作台</button>
+  <button class="tab-item" data-tab="profile"><span class="tab-icon">👤</span>我的</button>
+</div>
+<div class="modal-overlay" id="modalOverlay" style="display:none" onclick="closeModal()">
+  <div class="modal-dialog" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">提示</h3><p id="modalMessage">确认执行此操作？</p>
+    <div class="modal-btns"><button class="btn btn-outline btn-sm" onclick="closeModal()">取消</button><button class="btn btn-primary btn-sm" onclick="confirmModal()">确认</button></div>
+  </div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
